@@ -33,6 +33,7 @@ This method is able to create new question posts. Requires an http POST method.
 It can also update an existing question post when a user is attempting to update it.
 Spring automatically searches for a matching existing ID first to determine which method to use.
 The ID does not need to be explicitly provided in the url, only in the JSON data.
+Also will send a message to any duplicates of this service to update its database.
 Returns a question
 ```
 
@@ -42,6 +43,7 @@ UpdateQuestionAcceptedAnswerId
 
 This endpoint updates the AcceptedId on the Questions table. Requires an http PUT method
 This indicates that the user who posted the question has accepted an answer as the best one.
+Also will send a message to any duplicates of this service to update its database.
 Returns a question.
 ```
 
@@ -57,6 +59,7 @@ parts of the question such as the acceptedId). Then there is a check to
 see if the status isn't already true, and if not, the method sets the status 
 to true. Then the method grabs the answer id on the Answer table associated 
 with the acceptedId, and adds the points to the user who posted that answer.
+Also will send a message to any duplicates of this service to update its database.
 Returns a question
 ```
 
